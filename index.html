@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fin Mount</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, confident, personal; a leisure-club leader telling his story
+   IDEA a competition pool seen from above: careers swum as lanes, sections split by lane ropes
+   PICTURE the career pool timeline in the hero, and a "next lanes" pool for where Fin is heading
+   COLOUR deep teal and pool aqua gradient, tile white, lane-rope red accent (matches the CV)
+   TYPE Poppins throughout, as on the CV
+   LAYOUT gradient hero with name and intro over the career pool; stacked bands below; phones stack lane labels above bars */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#061a22);
+--ink:light-dark(#0b2a33,#e6f6fa);
+--soft:light-dark(#4a6670,#9fc3cc);
+--teal:#0B5E6E;--aqua:#1A8FA8;
+--head:light-dark(#0B5E6E,#5fd3e6);
+--tile:light-dark(#e1f4f7,#0b2630);
+--card:light-dark(#ffffff,#0e2f3a);
+--rope:#e0323c;
+--line:light-dark(#cfe6ec,#1c3c47)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.rope{height:6px;background:repeating-linear-gradient(90deg,var(--rope) 0 22px,#fff 22px 36px)}
+nav{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:10px max(5vw,16px)}
+nav b{font-weight:700;font-size:18px;margin-right:auto}
+nav .nl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}
+nav a{text-decoration:none;font-size:14px;opacity:.85;padding:6px 0;white-space:nowrap}
+nav a:hover,nav a:focus-visible{opacity:1}
+.hero{background:linear-gradient(100deg,#0B5E6E,#1A8FA8);color:#fff;padding-bottom:clamp(28px,4vw,48px)}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:30px}
+.intro h1{font-size:clamp(48px,8vw,88px);font-weight:700;letter-spacing:-.02em}
+.role{font-weight:600;font-size:clamp(17px,2vw,21px);color:#a8eaf3;margin-top:6px}
+.intro p{margin:0;font-size:17px;max-width:58ch}
+.pool{border-radius:16px;padding:12px 14px 14px;background:rgba(4,40,50,.28);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+.lane{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:14px;align-items:center;padding:8px 4px;position:relative}
+.lane+.lane::before{content:"";position:absolute;left:0;right:0;top:-2px;height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--rope) 0 12px,rgba(255,255,255,.9) 12px 24px);opacity:.85}
+.who{line-height:1.25}
+.who b{display:block;font-weight:600;font-size:15px}
+.who span{font-size:13px;opacity:.85;white-space:nowrap}
+.track{position:relative;height:18px;border-radius:9px;background:rgba(255,255,255,.12)}
+.swim{position:absolute;top:0;bottom:0;border-radius:9px;background:#fff}
+.swim.lead{background:var(--rope)}
+.swim.now{background:linear-gradient(90deg,var(--rope) 75%,rgba(224,50,60,.25))}
+.axis{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:14px;padding:4px 4px 0}
+.ticks{position:relative;height:20px;font-size:13px;font-weight:600}
+.ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.ticks span::before{content:"";position:absolute;left:50%;top:-5px;width:2px;height:5px;background:rgba(255,255,255,.7)}
+.key{margin:12px 0 0;font-size:14px;opacity:.9}
+.key i{display:inline-block;width:20px;height:9px;border-radius:5px;background:var(--rope);vertical-align:middle;margin-right:6px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.fig{border-top:3px solid rgba(255,255,255,.5);padding-top:10px}
+.fig strong{display:block;font-size:clamp(28px,3.6vw,40px);font-weight:700;line-height:1.1}
+.fig span{font-size:14px;opacity:.9}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;color:var(--head);margin-bottom:14px;letter-spacing:-.01em}
+.lede{max-width:66ch;margin:0 0 28px;color:var(--soft);font-size:17px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:start}
+.quote{font-size:clamp(20px,2.4vw,26px);font-weight:500;line-height:1.4;color:var(--head);margin:0;padding-left:18px;border-left:5px solid var(--rope)}
+.traits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.traits div{display:flex;align-items:center;justify-content:center;line-height:1.35;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;font-weight:600;color:var(--head);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.card h3{font-size:19px;font-weight:600;margin-bottom:8px;color:var(--head)}
+.card p{margin:0 0 10px}.card p:last-child{margin:0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tinted{background:var(--tile)}
+.tinted .card{border-color:transparent}
+.awards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.award{border-radius:14px;padding:24px;background:linear-gradient(150deg,#0B5E6E,#1A8FA8);color:#fff}
+.award .yr{font-size:14px;font-weight:600;color:#a8eaf3}
+.award h3{font-size:22px;font-weight:700;margin:4px 0 10px}
+.award p{margin:0;font-size:15px}
+.award.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.award.alt .yr{color:var(--aqua)}.award.alt h3{color:var(--head)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tags span{background:var(--card);border:1px solid var(--line);color:var(--head);border-radius:14px;padding:10px 18px;font-size:14px;font-weight:500}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:8px;border-radius:14px;overflow:hidden}
+.step{padding:22px 20px;position:relative;color:#fff}
+.step:nth-child(1){background:#0B5E6E}.step:nth-child(2){background:#127386}.step:nth-child(3){background:#1A8FA8}.step:nth-child(4){background:#e0323c}
+.step small{display:block;font-size:13px;opacity:.85;font-weight:500}
+.step b{display:block;font-size:18px;font-weight:600;line-height:1.25;margin-top:4px}
+.step p{margin:8px 0 0;font-size:14px;opacity:.95}
+.dev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+.swimband{background:linear-gradient(100deg,#0B5E6E,#1A8FA8);color:#fff}
+.swimband h2{color:#fff}.swimband .lede{color:#dff6fa}
+.strokes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stroke{background:rgba(255,255,255,.12);border-radius:14px;padding:20px}
+.stroke strong{display:block;font-size:clamp(24px,3vw,32px);font-weight:700;line-height:1.15}
+.stroke span{font-size:14px;opacity:.9}
+.qlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.qlist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.qlist time{color:var(--soft);font-size:14px;white-space:nowrap}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:24px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600}
+.btn.alt{background:transparent;color:var(--head);border:2px solid var(--aqua)}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--rope);outline-offset:3px}
+.addr{color:var(--soft);font-size:14px;margin-top:10px;overflow-wrap:anywhere}
+.dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.dlb{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:24px;font:600 15px Poppins,sans-serif;text-decoration:none;cursor:pointer;border:2px solid #fff;background:#fff;color:#0B5E6E}
+.dlb.ghost{background:transparent;color:#fff}
+.dlb svg,.btn svg{width:18px;height:18px;flex:none}
+.dlb:hover{filter:brightness(1.06)}.dlb:focus-visible{outline:3px solid var(--rope);outline-offset:3px}
+.dlb.dark{border-color:var(--teal);background:var(--teal);color:#fff}.dlb.dark.ghost{background:transparent;color:var(--head);border-color:var(--aqua)}
+.dlmsg{font-size:13px;margin:8px 0 0;min-height:1.2em;opacity:.9}
+footer{padding:18px max(5vw,16px);color:var(--soft);font-size:13px;text-align:center}
+@media(max-width:900px){.grid3,.awards{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:repeat(2,minmax(0,1fr))}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.intro,.split,.grid2,.dev,.contact .wrap,.qlist{grid-template-columns:minmax(0,1fr)}.strokes{grid-template-columns:minmax(0,1fr)}nav .sec{display:none}}
+@media(max-width:600px){.lane,.axis{grid-template-columns:minmax(0,1fr);gap:5px}.axis>div:first-child{display:none}.traits{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.swim{animation:sw 1.1s cubic-bezier(.2,.7,.2,1) both}@keyframes sw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Fin Mount</b><div class="nl"><a class="sec" href="#story">About me</a><a class="sec" href="#lead">How I lead</a><a class="sec" href="#awards">Awards</a><a class="sec" href="#next">What's next</a><a class="sec" href="#pool">Swimming</a><a href="cv.pdf" download="Fin Mount CV.pdf" data-file="cv.pdf" data-name="Fin Mount CV.pdf">Download CV</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="band hero"><div class="wrap">
+  <div class="intro">
+    <div>
+      <h1>Fin Mount</h1>
+      <div class="role">Operations Supervisor at David Lloyd Newbury</div>
+    </div>
+    <p>I lead the team that keeps a busy premium health club running safely and smoothly. I started poolside as a lifeguard and have worked my way through almost every part of the club since. My goal is to become a General Manager.</p>
+  </div>
+  <div class="pool" role="img" aria-label="Timeline of Fin's roles at David Lloyd Newbury from October 2024">
+    <div id="lanes"></div>
+    <div class="axis"><div></div><div class="ticks" id="ticks"></div></div>
+  </div>
+  <p class="key"><i></i>Red lanes are leadership roles. Every lane is a role I've held at David Lloyd Newbury.</p>
+  <div class="dl"><a class="dlb" href="cv.pdf" download="Fin Mount CV.pdf" data-file="cv.pdf" data-name="Fin Mount CV.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download my CV</a></div>
+  <p class="dlmsg" aria-live="polite"></p>
+  <div class="figs">
+    <div class="fig"><strong>7</strong><span>roles at one club in just over two years</span></div>
+    <div class="fig"><strong>2×</strong><span>Team Member of the Month</span></div>
+    <div class="fig"><strong>2026</strong><span>Freedom to Succeed Award</span></div>
+    <div class="fig"><strong>8 years</strong><span>as a former county-level competitive swimmer</span></div>
+  </div>
+</div></header>
+<div class="rope"></div>
+
+<section class="band" id="story"><div class="wrap split">
+  <div>
+    <h2>Trusted to take ownership</h2>
+    <p class="lede" style="margin-bottom:16px">One of the parts of my job I'm proudest of is being trusted to take ownership when something affects how the club runs, or how a member's visit goes.</p>
+    <p>As Operations Supervisor I support and lead the team, work with the other departments and find practical solutions, so small problems don't become big ones. I've also helped make improvements to our facilities, our team processes and how we respond to member feedback.</p>
+    <p>I've worked as a lifeguard, an Operations Assistant, a receptionist, our Social Media Lead, a Team Lead and a Duty Manager. So when I lead the team, I understand the job from every side.</p>
+  </div>
+  <div class="grid2" style="grid-template-columns:minmax(0,1fr)">
+    <div class="card"><h3>Safety comes first</h3><p>I'm qualified in First Aid at Work, Emergency Paediatric First Aid, Pool Plant Operations, pool lifeguarding and as a Fire Marshal. I keep health, safety and compliance at the centre of every shift.</p></div>
+    <div class="card"><h3>Members feel looked after</h3><p>I worked on reception early in my time at the club, so I know a great visit starts at the door. I act on feedback quickly and follow every issue through to a proper resolution.</p></div>
+  </div>
+</div></section>
+
+<section class="band tinted" id="lead"><div class="wrap split">
+  <div>
+    <h2>How I lead</h2>
+    <p class="quote">Approachable, supportive and hands-on. I lead by example, set clear expectations and help my team feel confident taking responsibility.</p>
+    <div class="traits"><div>Dependable</div><div>Calm under pressure</div><div>Always ready to help</div></div>
+    <p style="color:var(--soft);font-size:14px;margin-top:10px">How I hope my team and managers would describe me.</p>
+  </div>
+  <div class="card">
+    <h3>What leading the team involves</h3>
+    <p>I lead the Operations Assistant team and regularly act as Duty Manager, taking full responsibility for the club on my shift.</p>
+    <p>I plan rotas four weeks ahead around member demand, induct and coach new starters, and hold regular catch-ups with my direct reports. I also manage controllable costs, run compliance checks with our maintenance team and handle recruitment from advert to offer.</p>
+  </div>
+</div></section>
+
+<section class="band" id="awards"><div class="wrap">
+  <h2>Recognised for it</h2>
+  <p class="lede">I'm proud that the people I work with have recognised my work, as well as the results.</p>
+  <div class="awards">
+    <div class="award"><span class="yr">2026</span><h3>Freedom to Succeed Award</h3><p>For the way I take ownership, support the team and look for ways to make a positive difference. When something needs fixing, I step in and find a practical solution, from facilities to team processes to member feedback.</p></div>
+    <div class="award alt"><span class="yr">July 2026</span><h3>Team Member of the Month</h3><p>For showing a brilliant attitude, working hard and being a great support to the team. It meant a lot to know my contribution was noticed and genuinely appreciated, and it was the second year in a row I'd received it.</p></div>
+    <div class="award alt"><span class="yr">March 2025</span><h3>Team Member of the Month</h3><p>For going above and beyond, always following the company's values and showing a real willingness to learn. It was my first Team Member of the Month award, just a few months after joining the club in October 2024.</p></div>
+  </div>
+</div></section>
+
+<section class="band tinted" id="social"><div class="wrap split">
+  <div>
+    <h2>Telling the club's story</h2>
+    <p class="lede" style="margin-bottom:0">From July 2025 to December 2026 I was Social Media Lead for David Lloyd Newbury. I planned, filmed, edited and posted content that showed what club life is really like and got members engaging, all in line with the senior team's goals. I still contribute content from time to time.</p>
+  </div>
+  <div>
+    <h3 style="font-size:17px;font-weight:600;color:var(--head)">Content I've created covers</h3>
+    <div class="tags"><span>DLKids</span><span>Blaze</span><span>Tennis</span><span>Club events</span><span>Food and beverage</span><span>Club updates</span></div>
+    <p style="margin-top:18px;color:var(--soft);font-size:15px">Before David Lloyd, I spent time as a Digital Marketing Intern at Fusion Group in Newbury. There I learned how campaigns are planned, tracked and adjusted using data.</p>
+  </div>
+</div></section>
+
+<section class="band" id="next"><div class="wrap">
+  <h2>Where I'm heading</h2>
+  <p class="lede">My long-term goal is to become a General Manager. I'm building the leadership and wider club-management experience to get there.</p>
+  <div class="path">
+    <div class="step"><small>Now</small><b>Operations Supervisor</b><p>Leading the team across operations, safety and the member experience.</p></div>
+    <div class="step"><small>2027</small><b>Step Up to Head of Department</b><p>David Lloyd's development programme for future department leaders.</p></div>
+    <div class="step"><small>Next</small><b>Assistant General Manager</b><p>Broader responsibility across the whole club.</p></div>
+    <div class="step"><small>The goal</small><b>General Manager</b><p>Running a club and leading its whole team.</p></div>
+  </div>
+  <div class="dev">
+    <div class="card"><h3>Level 3 Leisure Duty Manager apprenticeship</h3><p>I'm working towards this formal qualification, which builds on what I do every day as Duty Manager.</p></div>
+    <div class="card"><h3>Always learning</h3><p>I've completed David Lloyd training in Delivering Premium Service, Service Recovery, Managing Conflict and Leading Effective Catch-ups.</p></div>
+  </div>
+</div></section>
+
+<section class="band swimband" id="pool"><div class="wrap split">
+  <div>
+    <h2>The pool is where it started</h2>
+    <p class="lede" style="margin-bottom:0">I swam competitively for Basingstoke Bluefins for eight years and reached Hampshire county level. Swimming taught me discipline, resilience and real commitment, and I bring those to every shift.</p>
+  </div>
+  <div class="strokes">
+    <div class="stroke"><strong>8 years</strong><span>with Basingstoke Bluefins</span></div>
+    <div class="stroke"><strong>County</strong><span>Hampshire Championships in 2023, 2024 and 2025</span></div>
+    <div class="stroke"><strong>Free &amp; breast</strong><span>were my main strokes</span></div>
+  </div>
+</div></section>
+<div class="rope"></div>
+
+<section class="band" id="quals"><div class="wrap">
+  <h2>Qualifications</h2>
+  <ul class="qlist">
+    <li><span>Level 3 Leisure Duty Manager apprenticeship</span><time>In progress</time></li>
+    <li><span>Level 3 Award in Pool Plant Operations</span><time>Aug 2026</time></li>
+    <li><span>Level 3 Award in First Aid at Work</span><time>Jul 2026</time></li>
+    <li><span>Level 3 Award in Emergency Paediatric First Aid</span><time>Jul 2026</time></li>
+    <li><span>National Pool Lifeguard Qualification</span><time>Jul 2026</time></li>
+    <li><span>Fire Marshal</span><time>May 2026</time></li>
+    <li><span>Duke of Edinburgh's Bronze Award</span><time>2022</time></li>
+    <li><span>9 GCSEs, including Maths grade 8</span><time>2024</time></li>
+  </ul>
+  <p style="color:var(--soft);font-size:15px;margin-top:20px">Outside of work and swimming, I've played guitar for 12 years and I'm a keen recreational skier.</p>
+</div></section>
+
+<section class="band tinted contact" id="contact"><div class="wrap">
+  <div><h2>Let's talk</h2><p style="margin:0">If you'd like to hear more about my experience, I'd be glad to hear from you. References are available on request.</p></div>
+  <div>
+    <div class="btns dl" style="margin-top:0"><a class="btn" href="mailto:findlay.mount@icloud.com">Email me</a><a class="btn alt" href="https://www.linkedin.com/in/finmount/">LinkedIn</a><a class="btn alt" href="cv.pdf" download="Fin Mount CV.pdf" data-file="cv.pdf" data-name="Fin Mount CV.pdf" style="gap:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download CV</a></div>
+    <p class="dlmsg" aria-live="polite" style="color:var(--soft)"></p>
+    
+  </div>
+</div></section>
+<footer>Fin Mount · Operations Supervisor, David Lloyd Newbury</footer>
+
+<script>
+{
+  const start=[2024,10],end=[2027,7];
+  const idx=(y,m)=>(y-start[0])*12+(m-start[1]);
+  const span=idx(...end);
+  const pct=v=>(v/span*100).toFixed(2)+'%';
+  const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const lbl=a=>a?M[a[1]-1]+' '+a[0]:'Present';
+  const roles=[
+    ['Operations Supervisor',[2027,1],null,1],
+    ['Duty Manager',[2026,7],[2026,12],1],
+    ['Operations Assistant Team Lead',[2026,7],[2026,12],1],
+    ['Social Media Lead',[2025,7],[2026,12]],
+    ['Receptionist',[2025,7],[2026,7]],
+    ['Operations Assistant',[2025,2],[2026,7]],
+    ['Lifeguard',[2024,10],[2026,5]]];
+  document.getElementById('lanes').innerHTML=roles.map(([t,s,e,lead],i)=>{
+    const a=idx(...s),b=e?idx(...e)+1:span;
+    return `<div class="lane"><div class="who"><b>${t}</b><span>${lbl(s)} – ${lbl(e)}</span></div><div class="track"><div class="swim${lead?' lead':''}${e?'':' now'}" style="left:${pct(a)};width:${pct(b-a)};animation-delay:${i*90}ms"></div></div></div>`;
+  }).join('');
+  document.getElementById('ticks').innerHTML=[2025,2026,2027].map(y=>`<span style="left:${pct(idx(y,1))}">${y}</span>`).join('');
+}
+
+{
+  const btns=[...document.querySelectorAll('[data-file]')];
+  const say=(el,t)=>{const m=el.closest('.dl')?.nextElementSibling;if(m&&m.classList.contains('dlmsg'))m.textContent=t;};
+  let dl=null;
+  if(window.claude&&window.claude.use){window.claude.use('downloads').then(x=>{dl=x}).catch(()=>{});}
+  btns.forEach(b=>b.addEventListener('click',async e=>{
+    if(!dl)return; // no download capability here: the link opens the PDF instead
+    e.preventDefault();
+    try{
+      const res=await fetch(b.dataset.file);
+      if(!res.ok)throw {code:'fetch'};
+      const blob=await res.blob();
+      await dl.save({filename:b.dataset.name,data:blob});
+      say(b,'Downloaded. Thanks for taking a look!');
+    }catch(err){
+      const c=err&&err.code;
+      if(c==='declined'){say(b,'');return;}
+      if(c==='rate_limited'){say(b,'A download is already waiting for you to confirm.');return;}
+      say(b,'Opening the PDF instead.');
+      window.location.href=b.dataset.file;
+    }
+  }));
+}
+</script>
+</body>
+</html>
