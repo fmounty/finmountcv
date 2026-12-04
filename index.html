@@ -117,6 +117,21 @@ h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;color:var(--head);margin-bot
 .dlb:hover{filter:brightness(1.06)}.dlb:focus-visible{outline:3px solid var(--rope);outline-offset:3px}
 .dlb.dark{border-color:var(--teal);background:var(--teal);color:#fff}.dlb.dark.ghost{background:transparent;color:var(--head);border-color:var(--aqua)}
 .dlmsg{font-size:13px;margin:8px 0 0;min-height:1.2em;opacity:.9}
+.build{background:#0d1117;color:#e6edf3}
+.build h2{color:#fff}.build .lede{color:#b5c2cc}
+.code{font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#161b22;border:1px solid #30363d;border-radius:12px;padding:16px 20px;margin:0 0 28px;width:fit-content;max-width:100%;overflow-x:auto;white-space:pre}
+.code .k{color:#d2a8ff}.code .s{color:#a5d6ff}.code .p{color:#79c0ff}.code .c{color:#8b949e}
+.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pcard{background:#161b22;border:1px solid #30363d;border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}
+.pcard small{color:#5fd3e6;font-weight:600;font-size:13px}
+.pcard h3{color:#fff;font-size:21px;font-weight:700;margin:4px 0 10px}
+.pcard p{margin:0 0 12px;font-size:15px;color:#c9d1d9}
+.pcard ul{margin:0 0 14px;padding-left:18px;font-size:14px;color:#b5c2cc}.pcard li{margin:3px 0}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.stack span{font-size:12px;font-weight:500;border:1px solid #30363d;border-radius:999px;padding:3px 10px;color:#c9d1d9}
+.plink{display:inline-block;margin-top:14px;color:#5fd3e6;font-weight:600;font-size:14px;text-decoration:none}
+.plink:hover{text-decoration:underline}.plink:focus-visible{outline:3px solid var(--rope);outline-offset:3px}
+@media(max-width:900px){.proj{grid-template-columns:minmax(0,1fr)}}
 footer{padding:18px max(5vw,16px);color:var(--soft);font-size:13px;text-align:center}
 @media(max-width:900px){.grid3,.awards{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:repeat(2,minmax(0,1fr))}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.intro,.split,.grid2,.dev,.contact .wrap,.qlist{grid-template-columns:minmax(0,1fr)}.strokes{grid-template-columns:minmax(0,1fr)}nav .sec{display:none}}
@@ -125,7 +140,7 @@ footer{padding:18px max(5vw,16px);color:var(--soft);font-size:13px;text-align:ce
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Fin Mount</b><div class="nl"><a class="sec" href="#story">About me</a><a class="sec" href="#lead">How I lead</a><a class="sec" href="#awards">Awards</a><a class="sec" href="#next">What's next</a><a class="sec" href="#pool">Swimming</a><a href="cv.pdf" download="Fin Mount CV.pdf" data-file="cv.pdf" data-name="Fin Mount CV.pdf">Download CV</a><a href="#contact">Contact</a></div></div></nav>
+<nav><div class="wrap"><b>Fin Mount</b><div class="nl"><a class="sec" href="#story">About me</a><a class="sec" href="#lead">How I lead</a><a class="sec" href="#awards">Awards</a><a class="sec" href="#next">What's next</a><a class="sec" href="#build">Building</a><a class="sec" href="#pool">Swimming</a><a href="cv.pdf" download="Fin Mount CV.pdf" data-file="cv.pdf" data-name="Fin Mount CV.pdf">Download CV</a><a href="#contact">Contact</a></div></div></nav>
 
 <header class="band hero"><div class="wrap">
   <div class="intro">
@@ -133,7 +148,7 @@ footer{padding:18px max(5vw,16px);color:var(--soft);font-size:13px;text-align:ce
       <h1>Fin Mount</h1>
       <div class="role">Operations Supervisor at David Lloyd Newbury</div>
     </div>
-    <p>I lead the team that keeps a busy premium health club running safely and smoothly. I started poolside as a lifeguard and have worked my way through almost every part of the club since. My goal is to become a General Manager.</p>
+    <p>I lead the team that keeps a busy premium health club running safely and smoothly. I started poolside as a lifeguard and have worked my way through almost every part of the club since. My goal is to become a General Manager, and outside work I build software.</p>
   </div>
   <div class="pool" role="img" aria-label="Timeline of Fin's roles at David Lloyd Newbury from October 2024">
     <div id="lanes"></div>
@@ -215,6 +230,32 @@ footer{padding:18px max(5vw,16px);color:var(--soft);font-size:13px;text-align:ce
   </div>
 </div></section>
 
+<section class="band build" id="build"><div class="wrap">
+  <h2>By night, I build software</h2>
+  <p class="lede">Working in club operations taught me how much good tools matter. Outside work I'm teaching myself to design and build software, and I love learning how things work under the hood. Every project starts with a real problem I want to solve.</p>
+<pre class="code" aria-label="Code snippet"><span class="k">const</span> fin = {
+  <span class="p">byDay</span>: <span class="s">"Operations Leader"</span>,
+  <span class="p">byNight</span>: <span class="s">"Building software and learning"</span>,
+};
+<span class="c">// three things I've built so far</span></pre>
+  <div class="proj">
+    <div class="pcard"><small>Side project</small><h3>Ansora</h3>
+      <p>An AI receptionist for UK trades. It answers calls in the business's name, books the job into the diary and texts the details, so tradespeople don't lose work while they're on the tools.</p>
+      <ul><li>Marketing site with a live call demo for different trades</li><li>Invite-only client dashboard for call records and settings</li><li>Admin area and an API for post-call data</li></ul>
+      <div class="stack"><span>TypeScript</span><span>TanStack Start</span><span>Lovable</span><span>HTML and CSS</span></div>
+      <a class="plink" href="https://getansora.co.uk">getansora.co.uk →</a></div>
+    <div class="pcard"><small>Built for my team</small><h3>Ops Assistant Hub</h3>
+      <p>Shift checklists, training records and how-to guides for the Operations Assistant team at David Lloyd Newbury, all in one web app.</p>
+      <ul><li>Team logins with PINs checked and hashed inside the database</li><li>Assistants see their own records, managers see everyone's</li><li>Installable on phones and syncs between devices</li></ul>
+      <div class="stack"><span>JavaScript</span><span>Supabase</span><span>SQL</span><span>GitHub Pages</span></div>
+      <a class="plink" href="https://github.com/fmounty/opsassistanthub">View on GitHub →</a></div>
+    <div class="pcard"><small>You're looking at it</small><h3>This website</h3>
+      <p>My personal site, designed to show there's more to me than a CV can show, with a career timeline that swims through every role I've held.</p>
+      <ul><li>Hand-written, single-page site with no frameworks</li><li>Works on phones and in light and dark mode</li><li>Hosted on GitHub Pages with my own domain</li></ul>
+      <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div>
+      <a class="plink" href="https://github.com/fmounty/finmountcv">View on GitHub →</a></div>
+  </div>
+</div></section>
 <section class="band swimband" id="pool"><div class="wrap split">
   <div>
     <h2>The pool is where it started</h2>
