@@ -127,7 +127,9 @@ h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;color:var(--head);margin-bot
 .pcard h3{color:#fff;font-size:21px;font-weight:700;margin:4px 0 10px}
 .pcard p{margin:0 0 12px;font-size:15px;color:#c9d1d9}
 .pcard ul{margin:0;padding-left:18px;font-size:14px;color:#b5c2cc}.pcard li{margin:3px 0}
-.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:18px}
+.stack{display:flex;flex-wrap:wrap;column-gap:6px;row-gap:0;margin:auto 0 -6px;padding-top:18px}
+.stack span{margin-bottom:6px}
+.stack .br{flex-basis:100%;height:0}
 .stack span{font-size:12px;font-weight:500;border:1px solid #30363d;border-radius:999px;padding:3px 10px;color:#c9d1d9}
 .plink{display:inline-block;align-self:flex-start;margin-top:14px;color:#5fd3e6;font-weight:600;font-size:14px;text-decoration:none}
 .plink:hover{text-decoration:underline}.plink:focus-visible{outline:3px solid var(--rope);outline-offset:3px}
@@ -251,7 +253,7 @@ footer{padding:18px max(5vw,16px);color:var(--soft);font-size:13px;text-align:ce
     <div class="pcard"><small>You're looking at it</small><h3>This website</h3>
       <div class="pbody"><p>My personal site, designed to show there's more to me than a CV can show, with a career timeline that swims through every role I've held.</p>
       <ul><li>Hand-written, single-page site with no frameworks</li><li>Works on phones and in light and dark mode</li><li>Hosted on GitHub Pages with my own domain</li></ul></div>
-      <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div></div>
+      <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><i class="br" aria-hidden="true"></i><span>GitHub Pages</span></div></div>
   </div>
 </div></section>
 <section class="band swimband" id="pool"><div class="wrap split">
