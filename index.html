@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fin Mount</title>
+<meta name="description" content="Fin Mount, Operations Supervisor at David Lloyd Newbury. Leads club operations, safety and the member experience, and builds software outside work.">
+<link rel="canonical" href="https://finmount.co.uk/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://finmount.co.uk/">
+<meta property="og:title" content="Fin Mount">
+<meta property="og:description" content="Operations Supervisor who leads club operations and builds software. See my career, awards and projects.">
+<meta property="og:image" content="https://finmount.co.uk/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fin Mount, Operations Supervisor. Leads club operations and builds software.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://finmount.co.uk/og-image.png">
+
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
@@ -148,6 +161,12 @@ h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;color:var(--head);margin-bot
 .plink:hover{text-decoration:underline}.plink:focus-visible{outline:3px solid var(--rope);outline-offset:3px}
 @media(max-width:600px){.code{font-size:12px;padding:14px 14px;white-space:pre-wrap;overflow-wrap:anywhere;width:auto}}
 @media(max-width:900px){.proj{grid-template-columns:minmax(0,1fr)}}
+.plink{position:relative}
+.pv{position:absolute;left:0;bottom:calc(100% + 12px);width:340px;max-width:70vw;border-radius:12px;overflow:hidden;border:1px solid #30363d;box-shadow:0 18px 40px rgba(0,0,0,.45);background:#161b22;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .18s,transform .18s;z-index:20}
+.pv img{display:block;width:100%;height:auto;aspect-ratio:16/10}
+.plink:hover .pv,.plink:focus-visible .pv{opacity:1;transform:none}
+@media(hover:none){.pv{display:none}}
+@media(prefers-reduced-motion:reduce){.pv{transition:none}}
 footer{padding:18px max(5vw,16px);color:var(--soft);font-size:13px;text-align:center}
 @media(max-width:900px){.grid3,.awards{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:repeat(2,minmax(0,1fr))}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.intro,.split,.grid2,.dev,.contact .wrap,.qlist{grid-template-columns:minmax(0,1fr)}.strokes{grid-template-columns:minmax(0,1fr)}nav .sec{display:none}}
@@ -268,22 +287,22 @@ footer{padding:18px max(5vw,16px);color:var(--soft);font-size:13px;text-align:ce
     <div class="pcard"><small>Security news site</small><h3>Triage</h3>
       <div class="pbody"><p>DevSecOps news, prioritised. Every hour it pulls security news from more than 40 sources, groups coverage of the same story and ranks it, so people who build and run software see what matters first.</p>
       <ul><li>Flags actively exploited vulnerabilities using CISA's KEV catalogue</li><li>Weekly digest, package advisories, tool releases and RSS feeds</li><li>Rebuilt automatically every hour, with no server, no dependencies and no tracking</li></ul></div>
-      <a class="plink" href="https://dsotriage.com">dsotriage.com →</a>
+      <a class="plink" href="https://dsotriage.com">dsotriage.com →<span class="pv" aria-hidden="true"><img src="previews/triage.jpg" alt="" loading="lazy" width="640" height="400"></span></a>
       <div class="stack"><span>JavaScript</span><span>Node.js</span><span>GitHub Actions</span><span>GitHub Pages</span></div></div>
     <div class="pcard"><small>Daily puzzle game</small><h3>Breachle</h3>
       <div class="pbody"><p>A daily cyber security puzzle for security professionals and learners. Everyone gets the same four rounds each day, and the difficulty builds through the week.</p>
       <ul><li>Name the port, decode the payload, spot the threat and name the breach</li><li>Shareable emoji scores, streaks and an archive of past days</li><li>Installable and works offline, with a bank of over 200 puzzles</li></ul></div>
-      <a class="plink" href="https://breachle.com">breachle.com →</a>
+      <a class="plink" href="https://breachle.com">breachle.com →<span class="pv" aria-hidden="true"><img src="previews/breachle.jpg" alt="" loading="lazy" width="640" height="400"></span></a>
       <div class="stack"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>PWA</span><span>GitHub Pages</span></div></div>
     <div class="pcard"><small>Demo project</small><h3>Ansora</h3>
       <div class="pbody"><p>A demo AI receptionist for UK trades, built to show I can create a full platform and connect it to the software that runs it. In the demo, it answers calls in the business's name, books the job into the diary and texts the details.</p>
       <ul><li>Marketing site with a live call demo for different trades</li><li>Invite-only client dashboard for call records and settings</li><li>Admin area and an API for post-call data</li></ul></div>
-      <a class="plink" href="https://getansora.co.uk">getansora.co.uk →</a>
+      <a class="plink" href="https://getansora.co.uk">getansora.co.uk →<span class="pv" aria-hidden="true"><img src="previews/ansora.jpg" alt="" loading="lazy" width="640" height="400"></span></a>
       <div class="stack"><span>TypeScript</span><span>TanStack Start</span><span>Lovable</span><span>HTML and CSS</span></div></div>
     <div class="pcard"><small>You're looking at it</small><h3>This website</h3>
       <div class="pbody"><p>My personal site, designed to show there's more to me than a CV can show, with a career timeline that swims through every role I've held.</p>
       <ul><li>Hand-written, single-page site with no frameworks</li><li>Works on phones and in light and dark mode</li><li>Hosted on GitHub Pages with my own domain</li></ul></div>
-      <a class="plink" href="https://finmount.co.uk">finmount.co.uk →</a>
+      <a class="plink" href="https://finmount.co.uk">finmount.co.uk →<span class="pv" aria-hidden="true"><img src="previews/finmount.jpg" alt="" loading="lazy" width="640" height="400"></span></a>
       <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div></div>
   </div>
 </div></section>
